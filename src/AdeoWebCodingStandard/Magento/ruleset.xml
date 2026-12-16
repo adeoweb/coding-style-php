@@ -17,6 +17,14 @@
         <exclude name="Magento2.Less" />
         <exclude name="Squiz.CSS.NamedColours" />
     </rule>
+    <!-- Use Magento framework classes instead of Zend_Db ones -->
+    <rule ref="SlevomatCodingStandard.PHP.ForbiddenClasses">
+        <properties>
+            <property name="forbiddenClasses" type="array">
+                <element key="Zend_Db_Expr" value="Magento\Framework\DB\Sql\Expression"/>
+            </property>
+        </properties>
+    </rule>
     <rule ref="Magento2.Html">
         <exclude-pattern>*/email/*.html</exclude-pattern>
     </rule>
